@@ -850,6 +850,16 @@ class Mesh:
             errors = []
             if not task:
                 return {"valid": False, "receipt_id": receipt_id, "reasons": ["Task missing"]}
+            if (
+                receipt.get("id") != receipt_id
+                or task["id"] != receipt_id
+                or task.get("receipt_id") != receipt_id
+            ):
+                errors.append("Receipt and task identifiers differ")
+            if receipt.get("participants") != list(task["team"].values()):
+                errors.append("Receipt participants differ from task team")
+            if receipt.get("status") not in {"completed", "failed"}:
+                errors.append("Receipt does not represent a settled task")
             unsigned = {key: value for key, value in receipt.items() if key != "receipt_hash"}
             if digest(unsigned) != receipt["receipt_hash"]:
                 errors.append("Receipt hash differs")
@@ -909,10 +919,42 @@ class Mesh:
                     key.verify(bytes.fromhex(envelope["signature"]), canonical(body))
                 except (InvalidSignature, ValueError, TypeError, KeyError, MeshError):
                     errors.append(f"Invalid signed {role} evidence")
-            for event in receipt["reputation_events"]:
+            # The outcome determines the mandatory set of settlement events.
+            # Checking supplied events only would let an omitted event pass vacuously.
+            if independent["valid"]:
+                expected_events = {
+                    f"{task['id']}:work:{agent_id}": (agent_id, WORK_REWARD)
+                    for agent_id in task["team"].values()
+                }
+            else:
+                analyst = task["team"]["analyst"]
+                expected_events = {f"{task['id']}:bad-work:{analyst}": (analyst, BAD_WORK_PENALTY)}
+            events = receipt.get("reputation_events")
+            if not isinstance(events, list) or any(
+                not isinstance(e, dict) or not isinstance(e.get("id"), str) for e in events
+            ):
+                errors.append("Malformed settlement evidence")
+                events = []
+            supplied_ids = [event["id"] for event in events]
+            if sorted(supplied_ids) != sorted(expected_events):
+                errors.append("Receipt settlement events missing, duplicated, or unrelated")
+            for event in events:
                 persisted = self.store.get("reputation_events", event["id"])
-                if persisted != event:
+                if canonical(persisted) != canonical(event):
                     errors.append("Receipt reputation event differs from stored ledger")
+                if event["id"] in expected_events:
+                    agent_id, delta = expected_events[event["id"]]
+                    before, after = event.get("before"), event.get("after")
+                    if (
+                        event.get("agent_id") != agent_id
+                        or event.get("task_id") != task["id"]
+                        or type(before) is not int
+                        or type(after) is not int
+                        or not 0 <= before <= 100
+                        or after != max(0, min(100, before + delta))
+                        or event.get("delta") != after - before
+                    ):
+                        errors.append("Settlement event inconsistent with verified outcome")
             return {
                 "valid": not errors,
                 "receipt_id": receipt_id,
