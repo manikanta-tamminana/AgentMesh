@@ -128,3 +128,20 @@ See the [AI usage log](docs/AI_LOG.md), [recording guide](demo/Recording_Guide.m
 
 - [Attack report](docs/ATTACK_REPORT.md), [attack results JSON](demo/evidence/attack-results.json)
 - [Verified collaboration receipt and result](demo/evidence/collaboration-result.json)
+
+### Actual dashboard screenshots
+
+Captured from the built frontend connected to actual ASGI handlers during the local browser test. No fabricated data was inserted.
+
+![Overview](demo/screenshots/overview.png)
+![Completed three-agent collaboration](demo/screenshots/collaboration-completed.png)
+![Attack lab with actual blocked results](demo/screenshots/attack-lab.png)
+
+### Verification status
+
+- Backend pytest: 60 passing tests (one dependency deprecation warning).
+- Backend Ruff, frontend TypeScript check, 2 frontend unit tests and production build: passed.
+- Playwright desktop flow: successful collaboration, all three attacks, emergency cancellation, zero console errors.
+- Responsive mobile check: 390 px without horizontal overflow on overview and attack lab.
+- Docker Compose configuration: validated; Docker daemon unavailable in execution sandbox, so image build was not verified.
+- The sandbox denied local listener sockets; browser testing routed requests to the real ASGI application through an in-process bridge. The default TCP launch and hosted CI must be verified on a network-enabled reviewer machine.
