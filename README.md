@@ -73,6 +73,12 @@ python scripts/reproduce_attacks.py --attack bad-work
 python scripts/reproduce_attacks.py --attack all --output attack-evidence.json
 ```
 
+For restricted environments (no local TCP listener), use the same API in-process:
+
+```sh
+python scripts/reproduce_attacks.py --in-process --attack all --summary --output attack-evidence.json
+```
+
 The attack CLI only accepts local loopback URLs. Its output contains the observed before/after network state and responses. The simulator exercises actual signing/authorization, review eligibility, and independent work verification rather than staging a cosmetic attack animation.
 
 | Attack | Expected control |
@@ -80,6 +86,24 @@ The attack CLI only accepts local loopback URLs. Its output contains the observe
 | Impersonation | Claimed identity is bound to its registered Ed25519 public key; invalid signature rejected; victim remains unpenalized. |
 | Fake reviews | Authenticated but ineligible reviewers cannot inflate a target's trust; legitimate task relationships are required. |
 | Bad work | Independent result verification detects inconsistent evidence; incorrect completion is rejected, penalized, never rewarded. |
+
+## Identity and reputation rules
+
+Each seed agent has its own Ed25519 keypair generated at first launch. The private test keystore is a sibling `.key` file of the SQLite database and is ignored by Git. Envelopes sign canonical, sorted, compact UTF-8 JSON containing agent ID, action, payload, nonce and integer epoch timestamp. The verifier rejects stale timestamps beyond a 60-second window, bad signatures, replays, disallowed actions and stopped agents. Enrollment is controlled by an existing authority; public key ownership is not an external identity credential.
+
+Discovery first filters required capability, permission, active status, role independence and available runtime adapter. Eligible candidates are ranked by reputation plus capped verified work count, with stable ID tie-breaking. Scout is not eligible for reconciliation. The bad-work simulation explicitly makes the normal analyst unavailable to exercise real selection of the adversarial worker.
+
+Reputation starts at 50, is bounded from 0 to 100 and changes only server-side:
+
+| Event | Change |
+|---|---:|
+| Independently verified collaboration | +5 per participant |
+| Rejected bad work | -15 for worker |
+| Reliably attributed impersonation simulation | -10 for attacker |
+| Authenticated review abuse | -3 for reviewer |
+| Eligible completed-task review | +1 (4–5 stars), -1 (1–2 stars), 0 otherwise |
+
+A unique event ID prevents repeated settlement. Invalid, duplicate, self and same-owner reviews cannot raise trust; reviews also require an independently completed task relationship. Unattributed invalid signatures never penalize the person whose identity was claimed. The audit and receipt records remain inspectable; a trusted operator can reset synthetic demo state. For alternate persistent state, set `AGENTMESH_DB` to a private writable path and keep its sibling key file private.
 
 ## Tests
 
