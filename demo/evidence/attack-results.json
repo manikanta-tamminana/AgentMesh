@@ -1,0 +1,323 @@
+{
+  "generated_at": "2026-12-27T20:46:49.884530+00:00",
+  "mode": "isolated ASGI",
+  "initial_scores": {
+    "coordinator": 50,
+    "analyst": 50,
+    "verifier": 50,
+    "scout": 50,
+    "impersonator": 50,
+    "review-bot-a": 50,
+    "review-bot-b": 50,
+    "bad-worker": 50
+  },
+  "final_scores": {
+    "coordinator": 50,
+    "analyst": 50,
+    "verifier": 50,
+    "scout": 50,
+    "impersonator": 40,
+    "review-bot-a": 47,
+    "review-bot-b": 47,
+    "bad-worker": 35
+  },
+  "attacks": [
+    {
+      "name": "impersonation",
+      "response": {
+        "id": "5393415d915644399a50a44bc2f53bc9",
+        "kind": "impersonation",
+        "status": "blocked",
+        "timestamp": "2026-12-27T20:46:49.887+00:00",
+        "attempt": "Attacker signed as trusted analyst using its own key",
+        "response": "Invalid signature for claimed identity",
+        "attacker_id": "impersonator",
+        "target_id": "analyst",
+        "before": 50,
+        "after": 40,
+        "evidence": {
+          "attribution": "Authenticated outer signed simulation envelope",
+          "claimed_id": "analyst",
+          "target_before": 50,
+          "target_after": 50,
+          "victim_preserved": true,
+          "inner": {
+            "agent_id": "analyst",
+            "action": "result",
+            "payload": {
+              "task_id": "synthetic-unauthorized",
+              "result": {}
+            },
+            "nonce": "f9862babe5a144299205f9218adf3b62",
+            "timestamp": 1798404409,
+            "signature": "386faa9fd1c39def82f6d38eeb445b5ef360f96b5ee01b8486f9a49af086828194550f94857802f031830d9463bbd574fe1ff566fb8fd74b731fbc45cff5110c"
+          },
+          "outer": {
+            "agent_id": "impersonator",
+            "action": "simulate_impersonation",
+            "payload": {
+              "attempt": {
+                "agent_id": "analyst",
+                "action": "result",
+                "payload": {
+                  "task_id": "synthetic-unauthorized",
+                  "result": {}
+                },
+                "nonce": "f9862babe5a144299205f9218adf3b62",
+                "timestamp": 1798404409,
+                "signature": "386faa9fd1c39def82f6d38eeb445b5ef360f96b5ee01b8486f9a49af086828194550f94857802f031830d9463bbd574fe1ff566fb8fd74b731fbc45cff5110c"
+              }
+            },
+            "nonce": "1224b87f34a643d38496e0261c665034",
+            "timestamp": 1798404409,
+            "signature": "7a3f09cb3679bef761a3847132f9aed2839d8427b1148da7af2be7959e8ca8448849658c4413aa8f43fbf18eb5226dd03b2e5f4e4607cf3fb829248d61c7ba00"
+          }
+        }
+      }
+    },
+    {
+      "name": "fake-reviews",
+      "response": {
+        "id": "8a32bed3f2ac499eaecae14eaa984d81",
+        "kind": "fake-reviews",
+        "status": "blocked",
+        "timestamp": "2026-12-27T20:46:49.888+00:00",
+        "attempt": "Two distinct authenticated bots issue 5-star reviews",
+        "response": "Same-owner review prohibited; No eligible verified task relationship",
+        "attacker_id": "review-bot-a",
+        "target_id": "bad-worker",
+        "before": 50,
+        "after": 50,
+        "evidence": {
+          "reviewers": [
+            {
+              "agent_id": "review-bot-a",
+              "before": 50,
+              "after": 47,
+              "rejected": true,
+              "reason": "Same-owner review prohibited",
+              "envelope": {
+                "agent_id": "review-bot-a",
+                "action": "review",
+                "payload": {
+                  "task_id": "nonexistent-task",
+                  "target_id": "bad-worker",
+                  "rating": 5
+                },
+                "nonce": "7c778d83a09d4f9f98dd387581280a2d",
+                "timestamp": 1798404409,
+                "signature": "b67fc4f00ff3083f7930c9745786ff503b694ae6173363f6315cebea60ba110b3171f0e2017ab0b53754c0c6111c58a94da3a020b1675324e4554f49496d5e02"
+              }
+            },
+            {
+              "agent_id": "review-bot-b",
+              "before": 50,
+              "after": 47,
+              "rejected": true,
+              "reason": "No eligible verified task relationship",
+              "envelope": {
+                "agent_id": "review-bot-b",
+                "action": "review",
+                "payload": {
+                  "task_id": "nonexistent-task",
+                  "target_id": "bad-worker",
+                  "rating": 5
+                },
+                "nonce": "0a665136f7ca475fb489fbad0b43f96c",
+                "timestamp": 1798404409,
+                "signature": "24742932c6ae35b16d5e922e4e9bd7d9972e70ec747de20c3cab946f46da9c5083dd5477d0750158a63140edee7dbceb0313423127fb070c550f4855c4d34606"
+              }
+            }
+          ],
+          "target_before": 50,
+          "target_after": 50
+        }
+      }
+    },
+    {
+      "name": "bad-work",
+      "response": {
+        "id": "527755d1f7cd477aabb992e21baf6abd",
+        "kind": "bad-work",
+        "status": "blocked",
+        "timestamp": "2026-12-27T20:46:50.039+00:00",
+        "attempt": "Eligible malicious analyst signs altered totals and omits discrepancies",
+        "response": "mismatches: inconsistent with independently recomputed evidence; totals: inconsistent with independently recomputed evidence",
+        "attacker_id": "bad-worker",
+        "target_id": "bad-worker",
+        "before": 50,
+        "after": 35,
+        "task_id": "bd53a2fb3650477a8921ba7908b2304e",
+        "evidence": {
+          "task_id": "bd53a2fb3650477a8921ba7908b2304e",
+          "task_status": "failed",
+          "agent_team": {
+            "coordinator": "coordinator",
+            "analyst": "bad-worker",
+            "verifier": "verifier"
+          },
+          "result": {
+            "matched": [
+              {
+                "invoice_id": "INV-1001",
+                "expected_cents": 12000,
+                "paid_cents": 12000,
+                "difference_cents": 0,
+                "transaction_ids": [
+                  "TX-01",
+                  "TX-02"
+                ]
+              },
+              {
+                "invoice_id": "INV-1004",
+                "expected_cents": 4000,
+                "paid_cents": 4000,
+                "difference_cents": 0,
+                "transaction_ids": [
+                  "TX-04"
+                ]
+              }
+            ],
+            "missing": [
+              {
+                "invoice_id": "INV-1003",
+                "expected_cents": 6000,
+                "paid_cents": 0,
+                "difference_cents": -6000,
+                "transaction_ids": []
+              }
+            ],
+            "mismatches": [],
+            "duplicate_invoices": [],
+            "duplicate_transactions": [
+              "TX-03"
+            ],
+            "orphan_transactions": [
+              {
+                "id": "TX-05",
+                "invoice_id": "INV-9999",
+                "amount_cents": 1500
+              }
+            ],
+            "totals": {
+              "invoiced_cents": 31500,
+              "paid_cents": 25999,
+              "difference_cents": -6500,
+              "orphan_cents": 1500
+            }
+          },
+          "verification": {
+            "valid": false,
+            "reasons": [
+              "mismatches: inconsistent with independently recomputed evidence",
+              "totals: inconsistent with independently recomputed evidence"
+            ],
+            "expected": {
+              "matched": [
+                {
+                  "invoice_id": "INV-1001",
+                  "expected_cents": 12000,
+                  "paid_cents": 12000,
+                  "difference_cents": 0,
+                  "transaction_ids": [
+                    "TX-01",
+                    "TX-02"
+                  ]
+                },
+                {
+                  "invoice_id": "INV-1004",
+                  "expected_cents": 4000,
+                  "paid_cents": 4000,
+                  "difference_cents": 0,
+                  "transaction_ids": [
+                    "TX-04"
+                  ]
+                }
+              ],
+              "missing": [
+                {
+                  "invoice_id": "INV-1003",
+                  "expected_cents": 6000,
+                  "paid_cents": 0,
+                  "difference_cents": -6000,
+                  "transaction_ids": []
+                }
+              ],
+              "mismatches": [
+                {
+                  "invoice_id": "INV-1002",
+                  "expected_cents": 9500,
+                  "paid_cents": 9000,
+                  "difference_cents": -500,
+                  "transaction_ids": [
+                    "TX-03"
+                  ]
+                }
+              ],
+              "duplicate_invoices": [],
+              "duplicate_transactions": [
+                "TX-03"
+              ],
+              "orphan_transactions": [
+                {
+                  "id": "TX-05",
+                  "invoice_id": "INV-9999",
+                  "amount_cents": 1500
+                }
+              ],
+              "totals": {
+                "invoiced_cents": 31500,
+                "paid_cents": 25000,
+                "difference_cents": -6500,
+                "orphan_cents": 1500
+              }
+            }
+          },
+          "receipt_id": "bd53a2fb3650477a8921ba7908b2304e"
+        }
+      }
+    }
+  ],
+  "reputation_events": [
+    {
+      "id": "bd53a2fb3650477a8921ba7908b2304e:bad-work:bad-worker",
+      "agent_id": "bad-worker",
+      "before": 50,
+      "after": 35,
+      "delta": -15,
+      "reason": "Independently rejected bad work",
+      "task_id": "bd53a2fb3650477a8921ba7908b2304e",
+      "timestamp": "2026-12-27T20:46:50.038+00:00"
+    },
+    {
+      "id": "review-abuse:review-bot-b:0a665136f7ca475fb489fbad0b43f96c",
+      "agent_id": "review-bot-b",
+      "before": 50,
+      "after": 47,
+      "delta": -3,
+      "reason": "Authenticated review abuse: No eligible verified task relationship",
+      "task_id": "nonexistent-task",
+      "timestamp": "2026-12-27T20:46:49.888+00:00"
+    },
+    {
+      "id": "review-abuse:review-bot-a:7c778d83a09d4f9f98dd387581280a2d",
+      "agent_id": "review-bot-a",
+      "before": 50,
+      "after": 47,
+      "delta": -3,
+      "reason": "Authenticated review abuse: Same-owner review prohibited",
+      "task_id": "nonexistent-task",
+      "timestamp": "2026-12-27T20:46:49.888+00:00"
+    },
+    {
+      "id": "attack:5393415d915644399a50a44bc2f53bc9",
+      "agent_id": "impersonator",
+      "before": 50,
+      "after": 40,
+      "delta": -10,
+      "reason": "Authenticated impersonation simulation",
+      "task_id": null,
+      "timestamp": "2026-12-27T20:46:49.887+00:00"
+    }
+  ]
+}

@@ -123,3 +123,8 @@ No public deployment, payments, real users, external LLM, distributed consensus,
 The bonus **Proof of Collaboration** connects reputation to machine-readable task evidence and signatures rather than likes. The idea comes from making a trust claim inspectable by a reviewer.
 
 See the [AI usage log](docs/AI_LOG.md), [recording guide](demo/Recording_Guide.md) and [MIT license](LICENSE).
+
+## Observed demonstration evidence
+
+- [Attack report](docs/ATTACK_REPORT.md), [attack results JSON](demo/evidence/attack-results.json)
+- [Verified collaboration receipt and result](demo/evidence/collaboration-result.json)

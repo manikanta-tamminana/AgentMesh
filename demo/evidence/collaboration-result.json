@@ -1,0 +1,1505 @@
+{
+  "task": {
+    "id": "cbdf6734cce8422baea8031687f2fd96",
+    "status": "completed",
+    "goal": "Reconcile synthetic invoices with payment transactions",
+    "team": {
+      "coordinator": "coordinator",
+      "analyst": "analyst",
+      "verifier": "verifier"
+    },
+    "discovery": {
+      "coordinator": [
+        {
+          "agent_id": "coordinator",
+          "eligible": true,
+          "score": 50,
+          "reasons": [
+            "Capability and permission match; reputation 50; verified work 0"
+          ],
+          "selected": true
+        },
+        {
+          "agent_id": "analyst",
+          "eligible": false,
+          "score": 0,
+          "reasons": [
+            "Missing capability: coordinate",
+            "Permission not granted: orchestrate"
+          ],
+          "selected": false
+        },
+        {
+          "agent_id": "bad-worker",
+          "eligible": false,
+          "score": 0,
+          "reasons": [
+            "Missing capability: coordinate",
+            "Permission not granted: orchestrate"
+          ],
+          "selected": false
+        },
+        {
+          "agent_id": "impersonator",
+          "eligible": false,
+          "score": 0,
+          "reasons": [
+            "Missing capability: coordinate",
+            "Permission not granted: orchestrate"
+          ],
+          "selected": false
+        },
+        {
+          "agent_id": "review-bot-a",
+          "eligible": false,
+          "score": 0,
+          "reasons": [
+            "Missing capability: coordinate",
+            "Permission not granted: orchestrate"
+          ],
+          "selected": false
+        },
+        {
+          "agent_id": "review-bot-b",
+          "eligible": false,
+          "score": 0,
+          "reasons": [
+            "Missing capability: coordinate",
+            "Permission not granted: orchestrate"
+          ],
+          "selected": false
+        },
+        {
+          "agent_id": "scout",
+          "eligible": false,
+          "score": 0,
+          "reasons": [
+            "Missing capability: coordinate",
+            "Permission not granted: orchestrate"
+          ],
+          "selected": false
+        },
+        {
+          "agent_id": "verifier",
+          "eligible": false,
+          "score": 0,
+          "reasons": [
+            "Missing capability: coordinate",
+            "Permission not granted: orchestrate"
+          ],
+          "selected": false
+        }
+      ],
+      "analyst": [
+        {
+          "agent_id": "analyst",
+          "eligible": true,
+          "score": 50,
+          "reasons": [
+            "Capability and permission match; reputation 50; verified work 0"
+          ],
+          "selected": true
+        },
+        {
+          "agent_id": "bad-worker",
+          "eligible": true,
+          "score": 50,
+          "reasons": [
+            "Capability and permission match; reputation 50; verified work 0"
+          ],
+          "selected": false
+        },
+        {
+          "agent_id": "coordinator",
+          "eligible": false,
+          "score": 0,
+          "reasons": [
+            "Missing capability: reconcile",
+            "Permission not granted: analyze",
+            "Excluded from this task (independence or simulated unavailability)"
+          ],
+          "selected": false
+        },
+        {
+          "agent_id": "impersonator",
+          "eligible": false,
+          "score": 0,
+          "reasons": [
+            "Missing capability: reconcile",
+            "Permission not granted: analyze"
+          ],
+          "selected": false
+        },
+        {
+          "agent_id": "review-bot-a",
+          "eligible": false,
+          "score": 0,
+          "reasons": [
+            "Missing capability: reconcile",
+            "Permission not granted: analyze"
+          ],
+          "selected": false
+        },
+        {
+          "agent_id": "review-bot-b",
+          "eligible": false,
+          "score": 0,
+          "reasons": [
+            "Missing capability: reconcile",
+            "Permission not granted: analyze"
+          ],
+          "selected": false
+        },
+        {
+          "agent_id": "scout",
+          "eligible": false,
+          "score": 0,
+          "reasons": [
+            "Missing capability: reconcile",
+            "Permission not granted: analyze"
+          ],
+          "selected": false
+        },
+        {
+          "agent_id": "verifier",
+          "eligible": false,
+          "score": 0,
+          "reasons": [
+            "Missing capability: reconcile",
+            "Permission not granted: analyze"
+          ],
+          "selected": false
+        }
+      ],
+      "verifier": [
+        {
+          "agent_id": "verifier",
+          "eligible": true,
+          "score": 50,
+          "reasons": [
+            "Capability and permission match; reputation 50; verified work 0"
+          ],
+          "selected": true
+        },
+        {
+          "agent_id": "analyst",
+          "eligible": false,
+          "score": 0,
+          "reasons": [
+            "Missing capability: independent-verification",
+            "Permission not granted: verify",
+            "Excluded from this task (independence or simulated unavailability)"
+          ],
+          "selected": false
+        },
+        {
+          "agent_id": "bad-worker",
+          "eligible": false,
+          "score": 0,
+          "reasons": [
+            "Missing capability: independent-verification",
+            "Permission not granted: verify"
+          ],
+          "selected": false
+        },
+        {
+          "agent_id": "coordinator",
+          "eligible": false,
+          "score": 0,
+          "reasons": [
+            "Missing capability: independent-verification",
+            "Permission not granted: verify",
+            "Excluded from this task (independence or simulated unavailability)"
+          ],
+          "selected": false
+        },
+        {
+          "agent_id": "impersonator",
+          "eligible": false,
+          "score": 0,
+          "reasons": [
+            "Missing capability: independent-verification",
+            "Permission not granted: verify"
+          ],
+          "selected": false
+        },
+        {
+          "agent_id": "review-bot-a",
+          "eligible": false,
+          "score": 0,
+          "reasons": [
+            "Missing capability: independent-verification",
+            "Permission not granted: verify"
+          ],
+          "selected": false
+        },
+        {
+          "agent_id": "review-bot-b",
+          "eligible": false,
+          "score": 0,
+          "reasons": [
+            "Missing capability: independent-verification",
+            "Permission not granted: verify"
+          ],
+          "selected": false
+        },
+        {
+          "agent_id": "scout",
+          "eligible": false,
+          "score": 0,
+          "reasons": [
+            "Missing capability: independent-verification",
+            "Permission not granted: verify"
+          ],
+          "selected": false
+        }
+      ]
+    },
+    "dataset": {
+      "invoices": [
+        {
+          "id": "INV-1001",
+          "amount_cents": 12000
+        },
+        {
+          "id": "INV-1002",
+          "amount_cents": 9500
+        },
+        {
+          "id": "INV-1003",
+          "amount_cents": 6000
+        },
+        {
+          "id": "INV-1004",
+          "amount_cents": 4000
+        }
+      ],
+      "transactions": [
+        {
+          "id": "TX-01",
+          "invoice_id": "INV-1001",
+          "amount_cents": 7000
+        },
+        {
+          "id": "TX-02",
+          "invoice_id": "INV-1001",
+          "amount_cents": 5000
+        },
+        {
+          "id": "TX-03",
+          "invoice_id": "INV-1002",
+          "amount_cents": 9000
+        },
+        {
+          "id": "TX-03",
+          "invoice_id": "INV-1002",
+          "amount_cents": 9000
+        },
+        {
+          "id": "TX-04",
+          "invoice_id": "INV-1004",
+          "amount_cents": 4000
+        },
+        {
+          "id": "TX-05",
+          "invoice_id": "INV-9999",
+          "amount_cents": 1500
+        }
+      ]
+    },
+    "result": {
+      "matched": [
+        {
+          "invoice_id": "INV-1001",
+          "expected_cents": 12000,
+          "paid_cents": 12000,
+          "difference_cents": 0,
+          "transaction_ids": [
+            "TX-01",
+            "TX-02"
+          ]
+        },
+        {
+          "invoice_id": "INV-1004",
+          "expected_cents": 4000,
+          "paid_cents": 4000,
+          "difference_cents": 0,
+          "transaction_ids": [
+            "TX-04"
+          ]
+        }
+      ],
+      "missing": [
+        {
+          "invoice_id": "INV-1003",
+          "expected_cents": 6000,
+          "paid_cents": 0,
+          "difference_cents": -6000,
+          "transaction_ids": []
+        }
+      ],
+      "mismatches": [
+        {
+          "invoice_id": "INV-1002",
+          "expected_cents": 9500,
+          "paid_cents": 9000,
+          "difference_cents": -500,
+          "transaction_ids": [
+            "TX-03"
+          ]
+        }
+      ],
+      "duplicate_invoices": [],
+      "duplicate_transactions": [
+        "TX-03"
+      ],
+      "orphan_transactions": [
+        {
+          "id": "TX-05",
+          "invoice_id": "INV-9999",
+          "amount_cents": 1500
+        }
+      ],
+      "totals": {
+        "invoiced_cents": 31500,
+        "paid_cents": 25000,
+        "difference_cents": -6500,
+        "orphan_cents": 1500
+      }
+    },
+    "verification": {
+      "valid": true,
+      "reasons": [
+        "All evidence and totals independently recomputed"
+      ],
+      "expected": {
+        "matched": [
+          {
+            "invoice_id": "INV-1001",
+            "expected_cents": 12000,
+            "paid_cents": 12000,
+            "difference_cents": 0,
+            "transaction_ids": [
+              "TX-01",
+              "TX-02"
+            ]
+          },
+          {
+            "invoice_id": "INV-1004",
+            "expected_cents": 4000,
+            "paid_cents": 4000,
+            "difference_cents": 0,
+            "transaction_ids": [
+              "TX-04"
+            ]
+          }
+        ],
+        "missing": [
+          {
+            "invoice_id": "INV-1003",
+            "expected_cents": 6000,
+            "paid_cents": 0,
+            "difference_cents": -6000,
+            "transaction_ids": []
+          }
+        ],
+        "mismatches": [
+          {
+            "invoice_id": "INV-1002",
+            "expected_cents": 9500,
+            "paid_cents": 9000,
+            "difference_cents": -500,
+            "transaction_ids": [
+              "TX-03"
+            ]
+          }
+        ],
+        "duplicate_invoices": [],
+        "duplicate_transactions": [
+          "TX-03"
+        ],
+        "orphan_transactions": [
+          {
+            "id": "TX-05",
+            "invoice_id": "INV-9999",
+            "amount_cents": 1500
+          }
+        ],
+        "totals": {
+          "invoiced_cents": 31500,
+          "paid_cents": 25000,
+          "difference_cents": -6500,
+          "orphan_cents": 1500
+        }
+      }
+    },
+    "receipt_id": "cbdf6734cce8422baea8031687f2fd96",
+    "created_at": "2026-12-27T20:46:50.281+00:00",
+    "updated_at": "2026-12-27T20:46:50.432+00:00",
+    "scenario": "normal",
+    "signatures": [
+      {
+        "agent_id": "coordinator",
+        "action": "assign",
+        "payload": {
+          "task_id": "cbdf6734cce8422baea8031687f2fd96",
+          "team": {
+            "coordinator": "coordinator",
+            "analyst": "analyst",
+            "verifier": "verifier"
+          },
+          "input_hash": "83bae30884d09a7fd5098bf24930ccf5eb4b882fca00d4e3634322742b10a371"
+        },
+        "nonce": "c21d98b3c0894482909e4104f4846102",
+        "timestamp": 1798404410,
+        "signature": "88eecb7346f8de5c5cf189ba7999a6244612247ef16366ad4d4c95382e4e941c0b077c8688e7d26ab377bd968033ffedb3b92d4ab5f366a869e37a4b58d9cf0e"
+      },
+      {
+        "agent_id": "analyst",
+        "action": "result",
+        "payload": {
+          "task_id": "cbdf6734cce8422baea8031687f2fd96",
+          "team": {
+            "coordinator": "coordinator",
+            "analyst": "analyst",
+            "verifier": "verifier"
+          },
+          "input_hash": "83bae30884d09a7fd5098bf24930ccf5eb4b882fca00d4e3634322742b10a371",
+          "output_hash": "d78366d114f1005f88afde7b2ae487e10ea53e93a25de466f1d8ebe1e872d487",
+          "result": {
+            "matched": [
+              {
+                "invoice_id": "INV-1001",
+                "expected_cents": 12000,
+                "paid_cents": 12000,
+                "difference_cents": 0,
+                "transaction_ids": [
+                  "TX-01",
+                  "TX-02"
+                ]
+              },
+              {
+                "invoice_id": "INV-1004",
+                "expected_cents": 4000,
+                "paid_cents": 4000,
+                "difference_cents": 0,
+                "transaction_ids": [
+                  "TX-04"
+                ]
+              }
+            ],
+            "missing": [
+              {
+                "invoice_id": "INV-1003",
+                "expected_cents": 6000,
+                "paid_cents": 0,
+                "difference_cents": -6000,
+                "transaction_ids": []
+              }
+            ],
+            "mismatches": [
+              {
+                "invoice_id": "INV-1002",
+                "expected_cents": 9500,
+                "paid_cents": 9000,
+                "difference_cents": -500,
+                "transaction_ids": [
+                  "TX-03"
+                ]
+              }
+            ],
+            "duplicate_invoices": [],
+            "duplicate_transactions": [
+              "TX-03"
+            ],
+            "orphan_transactions": [
+              {
+                "id": "TX-05",
+                "invoice_id": "INV-9999",
+                "amount_cents": 1500
+              }
+            ],
+            "totals": {
+              "invoiced_cents": 31500,
+              "paid_cents": 25000,
+              "difference_cents": -6500,
+              "orphan_cents": 1500
+            }
+          }
+        },
+        "nonce": "efe5fb01e91e4b70a67b8dfaf592fd50",
+        "timestamp": 1798404410,
+        "signature": "ba0b7902cc7bbb81ef7ccae91295c1212395745ed41dc59050fd01a43907021282441dd924e167ac6db924363e2ec145fd7b8122e8e249a03456c16b0a61ac03"
+      },
+      {
+        "agent_id": "verifier",
+        "action": "verification",
+        "payload": {
+          "task_id": "cbdf6734cce8422baea8031687f2fd96",
+          "team": {
+            "coordinator": "coordinator",
+            "analyst": "analyst",
+            "verifier": "verifier"
+          },
+          "input_hash": "83bae30884d09a7fd5098bf24930ccf5eb4b882fca00d4e3634322742b10a371",
+          "output_hash": "d78366d114f1005f88afde7b2ae487e10ea53e93a25de466f1d8ebe1e872d487",
+          "verification": {
+            "valid": true,
+            "reasons": [
+              "All evidence and totals independently recomputed"
+            ],
+            "expected": {
+              "matched": [
+                {
+                  "invoice_id": "INV-1001",
+                  "expected_cents": 12000,
+                  "paid_cents": 12000,
+                  "difference_cents": 0,
+                  "transaction_ids": [
+                    "TX-01",
+                    "TX-02"
+                  ]
+                },
+                {
+                  "invoice_id": "INV-1004",
+                  "expected_cents": 4000,
+                  "paid_cents": 4000,
+                  "difference_cents": 0,
+                  "transaction_ids": [
+                    "TX-04"
+                  ]
+                }
+              ],
+              "missing": [
+                {
+                  "invoice_id": "INV-1003",
+                  "expected_cents": 6000,
+                  "paid_cents": 0,
+                  "difference_cents": -6000,
+                  "transaction_ids": []
+                }
+              ],
+              "mismatches": [
+                {
+                  "invoice_id": "INV-1002",
+                  "expected_cents": 9500,
+                  "paid_cents": 9000,
+                  "difference_cents": -500,
+                  "transaction_ids": [
+                    "TX-03"
+                  ]
+                }
+              ],
+              "duplicate_invoices": [],
+              "duplicate_transactions": [
+                "TX-03"
+              ],
+              "orphan_transactions": [
+                {
+                  "id": "TX-05",
+                  "invoice_id": "INV-9999",
+                  "amount_cents": 1500
+                }
+              ],
+              "totals": {
+                "invoiced_cents": 31500,
+                "paid_cents": 25000,
+                "difference_cents": -6500,
+                "orphan_cents": 1500
+              }
+            }
+          }
+        },
+        "nonce": "9cf15044205c4436bc9e76a70355fb89",
+        "timestamp": 1798404410,
+        "signature": "6bacafba151344e360efe833d904ac82217406457aab8f97d56ad377265e03137993bfada9914a664ebc97f6f42f597a76e14a50a442592d2cac66865b982104"
+      }
+    ],
+    "timeline": [
+      {
+        "id": "169597a001b74dbcbc47a040a2f10b54",
+        "timestamp": "2026-12-27T20:46:50.282+00:00",
+        "type": "task.created",
+        "message": "Human initiated reconciliation goal",
+        "agent_id": null,
+        "task_id": "cbdf6734cce8422baea8031687f2fd96",
+        "data": {
+          "input_hash": "83bae30884d09a7fd5098bf24930ccf5eb4b882fca00d4e3634322742b10a371",
+          "scenario": "normal"
+        }
+      },
+      {
+        "id": "c7b4f6dce55c4930b257369fc881d9ba",
+        "timestamp": "2026-12-27T20:46:50.312+00:00",
+        "type": "task.discovery",
+        "message": "Coordinator discovered eligible, permissioned, distinct agents",
+        "agent_id": "coordinator",
+        "task_id": "cbdf6734cce8422baea8031687f2fd96",
+        "data": {
+          "team": {
+            "coordinator": "coordinator",
+            "analyst": "analyst",
+            "verifier": "verifier"
+          },
+          "candidates": {
+            "coordinator": [
+              {
+                "agent_id": "coordinator",
+                "eligible": true,
+                "score": 50,
+                "reasons": [
+                  "Capability and permission match; reputation 50; verified work 0"
+                ],
+                "selected": true
+              },
+              {
+                "agent_id": "analyst",
+                "eligible": false,
+                "score": 0,
+                "reasons": [
+                  "Missing capability: coordinate",
+                  "Permission not granted: orchestrate"
+                ],
+                "selected": false
+              },
+              {
+                "agent_id": "bad-worker",
+                "eligible": false,
+                "score": 0,
+                "reasons": [
+                  "Missing capability: coordinate",
+                  "Permission not granted: orchestrate"
+                ],
+                "selected": false
+              },
+              {
+                "agent_id": "impersonator",
+                "eligible": false,
+                "score": 0,
+                "reasons": [
+                  "Missing capability: coordinate",
+                  "Permission not granted: orchestrate"
+                ],
+                "selected": false
+              },
+              {
+                "agent_id": "review-bot-a",
+                "eligible": false,
+                "score": 0,
+                "reasons": [
+                  "Missing capability: coordinate",
+                  "Permission not granted: orchestrate"
+                ],
+                "selected": false
+              },
+              {
+                "agent_id": "review-bot-b",
+                "eligible": false,
+                "score": 0,
+                "reasons": [
+                  "Missing capability: coordinate",
+                  "Permission not granted: orchestrate"
+                ],
+                "selected": false
+              },
+              {
+                "agent_id": "scout",
+                "eligible": false,
+                "score": 0,
+                "reasons": [
+                  "Missing capability: coordinate",
+                  "Permission not granted: orchestrate"
+                ],
+                "selected": false
+              },
+              {
+                "agent_id": "verifier",
+                "eligible": false,
+                "score": 0,
+                "reasons": [
+                  "Missing capability: coordinate",
+                  "Permission not granted: orchestrate"
+                ],
+                "selected": false
+              }
+            ],
+            "analyst": [
+              {
+                "agent_id": "analyst",
+                "eligible": true,
+                "score": 50,
+                "reasons": [
+                  "Capability and permission match; reputation 50; verified work 0"
+                ],
+                "selected": true
+              },
+              {
+                "agent_id": "bad-worker",
+                "eligible": true,
+                "score": 50,
+                "reasons": [
+                  "Capability and permission match; reputation 50; verified work 0"
+                ],
+                "selected": false
+              },
+              {
+                "agent_id": "coordinator",
+                "eligible": false,
+                "score": 0,
+                "reasons": [
+                  "Missing capability: reconcile",
+                  "Permission not granted: analyze",
+                  "Excluded from this task (independence or simulated unavailability)"
+                ],
+                "selected": false
+              },
+              {
+                "agent_id": "impersonator",
+                "eligible": false,
+                "score": 0,
+                "reasons": [
+                  "Missing capability: reconcile",
+                  "Permission not granted: analyze"
+                ],
+                "selected": false
+              },
+              {
+                "agent_id": "review-bot-a",
+                "eligible": false,
+                "score": 0,
+                "reasons": [
+                  "Missing capability: reconcile",
+                  "Permission not granted: analyze"
+                ],
+                "selected": false
+              },
+              {
+                "agent_id": "review-bot-b",
+                "eligible": false,
+                "score": 0,
+                "reasons": [
+                  "Missing capability: reconcile",
+                  "Permission not granted: analyze"
+                ],
+                "selected": false
+              },
+              {
+                "agent_id": "scout",
+                "eligible": false,
+                "score": 0,
+                "reasons": [
+                  "Missing capability: reconcile",
+                  "Permission not granted: analyze"
+                ],
+                "selected": false
+              },
+              {
+                "agent_id": "verifier",
+                "eligible": false,
+                "score": 0,
+                "reasons": [
+                  "Missing capability: reconcile",
+                  "Permission not granted: analyze"
+                ],
+                "selected": false
+              }
+            ],
+            "verifier": [
+              {
+                "agent_id": "verifier",
+                "eligible": true,
+                "score": 50,
+                "reasons": [
+                  "Capability and permission match; reputation 50; verified work 0"
+                ],
+                "selected": true
+              },
+              {
+                "agent_id": "analyst",
+                "eligible": false,
+                "score": 0,
+                "reasons": [
+                  "Missing capability: independent-verification",
+                  "Permission not granted: verify",
+                  "Excluded from this task (independence or simulated unavailability)"
+                ],
+                "selected": false
+              },
+              {
+                "agent_id": "bad-worker",
+                "eligible": false,
+                "score": 0,
+                "reasons": [
+                  "Missing capability: independent-verification",
+                  "Permission not granted: verify"
+                ],
+                "selected": false
+              },
+              {
+                "agent_id": "coordinator",
+                "eligible": false,
+                "score": 0,
+                "reasons": [
+                  "Missing capability: independent-verification",
+                  "Permission not granted: verify",
+                  "Excluded from this task (independence or simulated unavailability)"
+                ],
+                "selected": false
+              },
+              {
+                "agent_id": "impersonator",
+                "eligible": false,
+                "score": 0,
+                "reasons": [
+                  "Missing capability: independent-verification",
+                  "Permission not granted: verify"
+                ],
+                "selected": false
+              },
+              {
+                "agent_id": "review-bot-a",
+                "eligible": false,
+                "score": 0,
+                "reasons": [
+                  "Missing capability: independent-verification",
+                  "Permission not granted: verify"
+                ],
+                "selected": false
+              },
+              {
+                "agent_id": "review-bot-b",
+                "eligible": false,
+                "score": 0,
+                "reasons": [
+                  "Missing capability: independent-verification",
+                  "Permission not granted: verify"
+                ],
+                "selected": false
+              },
+              {
+                "agent_id": "scout",
+                "eligible": false,
+                "score": 0,
+                "reasons": [
+                  "Missing capability: independent-verification",
+                  "Permission not granted: verify"
+                ],
+                "selected": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "9a66f90f1f3d41fa8710c926102dd423",
+        "timestamp": "2026-12-27T20:46:50.340+00:00",
+        "type": "task.assigned",
+        "message": "Coordinator signed assignments and input evidence",
+        "agent_id": "coordinator",
+        "task_id": "cbdf6734cce8422baea8031687f2fd96",
+        "data": {
+          "envelope": {
+            "agent_id": "coordinator",
+            "action": "assign",
+            "payload": {
+              "task_id": "cbdf6734cce8422baea8031687f2fd96",
+              "team": {
+                "coordinator": "coordinator",
+                "analyst": "analyst",
+                "verifier": "verifier"
+              },
+              "input_hash": "83bae30884d09a7fd5098bf24930ccf5eb4b882fca00d4e3634322742b10a371"
+            },
+            "nonce": "c21d98b3c0894482909e4104f4846102",
+            "timestamp": 1798404410,
+            "signature": "88eecb7346f8de5c5cf189ba7999a6244612247ef16366ad4d4c95382e4e941c0b077c8688e7d26ab377bd968033ffedb3b92d4ab5f366a869e37a4b58d9cf0e"
+          }
+        }
+      },
+      {
+        "id": "3289d50a50b84862b73f55ab532a15d6",
+        "timestamp": "2026-12-27T20:46:50.370+00:00",
+        "type": "task.executing",
+        "message": "Analyst processing source records",
+        "agent_id": "analyst",
+        "task_id": "cbdf6734cce8422baea8031687f2fd96",
+        "data": {}
+      },
+      {
+        "id": "01420e7a0ac44d4695eb3c4d7ee9bed1",
+        "timestamp": "2026-12-27T20:46:50.401+00:00",
+        "type": "task.verifying",
+        "message": "Analyst signed result; independent verifier recomputes source",
+        "agent_id": "analyst",
+        "task_id": "cbdf6734cce8422baea8031687f2fd96",
+        "data": {
+          "envelope": {
+            "agent_id": "analyst",
+            "action": "result",
+            "payload": {
+              "task_id": "cbdf6734cce8422baea8031687f2fd96",
+              "team": {
+                "coordinator": "coordinator",
+                "analyst": "analyst",
+                "verifier": "verifier"
+              },
+              "input_hash": "83bae30884d09a7fd5098bf24930ccf5eb4b882fca00d4e3634322742b10a371",
+              "output_hash": "d78366d114f1005f88afde7b2ae487e10ea53e93a25de466f1d8ebe1e872d487",
+              "result": {
+                "matched": [
+                  {
+                    "invoice_id": "INV-1001",
+                    "expected_cents": 12000,
+                    "paid_cents": 12000,
+                    "difference_cents": 0,
+                    "transaction_ids": [
+                      "TX-01",
+                      "TX-02"
+                    ]
+                  },
+                  {
+                    "invoice_id": "INV-1004",
+                    "expected_cents": 4000,
+                    "paid_cents": 4000,
+                    "difference_cents": 0,
+                    "transaction_ids": [
+                      "TX-04"
+                    ]
+                  }
+                ],
+                "missing": [
+                  {
+                    "invoice_id": "INV-1003",
+                    "expected_cents": 6000,
+                    "paid_cents": 0,
+                    "difference_cents": -6000,
+                    "transaction_ids": []
+                  }
+                ],
+                "mismatches": [
+                  {
+                    "invoice_id": "INV-1002",
+                    "expected_cents": 9500,
+                    "paid_cents": 9000,
+                    "difference_cents": -500,
+                    "transaction_ids": [
+                      "TX-03"
+                    ]
+                  }
+                ],
+                "duplicate_invoices": [],
+                "duplicate_transactions": [
+                  "TX-03"
+                ],
+                "orphan_transactions": [
+                  {
+                    "id": "TX-05",
+                    "invoice_id": "INV-9999",
+                    "amount_cents": 1500
+                  }
+                ],
+                "totals": {
+                  "invoiced_cents": 31500,
+                  "paid_cents": 25000,
+                  "difference_cents": -6500,
+                  "orphan_cents": 1500
+                }
+              }
+            },
+            "nonce": "efe5fb01e91e4b70a67b8dfaf592fd50",
+            "timestamp": 1798404410,
+            "signature": "ba0b7902cc7bbb81ef7ccae91295c1212395745ed41dc59050fd01a43907021282441dd924e167ac6db924363e2ec145fd7b8122e8e249a03456c16b0a61ac03"
+          }
+        }
+      },
+      {
+        "id": "de5dc5747cee473492003765314579b6",
+        "timestamp": "2026-12-27T20:46:50.432+00:00",
+        "type": "verification.accepted",
+        "message": "Independent verification accepted output",
+        "agent_id": "verifier",
+        "task_id": "cbdf6734cce8422baea8031687f2fd96",
+        "data": {
+          "envelope": {
+            "agent_id": "verifier",
+            "action": "verification",
+            "payload": {
+              "task_id": "cbdf6734cce8422baea8031687f2fd96",
+              "team": {
+                "coordinator": "coordinator",
+                "analyst": "analyst",
+                "verifier": "verifier"
+              },
+              "input_hash": "83bae30884d09a7fd5098bf24930ccf5eb4b882fca00d4e3634322742b10a371",
+              "output_hash": "d78366d114f1005f88afde7b2ae487e10ea53e93a25de466f1d8ebe1e872d487",
+              "verification": {
+                "valid": true,
+                "reasons": [
+                  "All evidence and totals independently recomputed"
+                ],
+                "expected": {
+                  "matched": [
+                    {
+                      "invoice_id": "INV-1001",
+                      "expected_cents": 12000,
+                      "paid_cents": 12000,
+                      "difference_cents": 0,
+                      "transaction_ids": [
+                        "TX-01",
+                        "TX-02"
+                      ]
+                    },
+                    {
+                      "invoice_id": "INV-1004",
+                      "expected_cents": 4000,
+                      "paid_cents": 4000,
+                      "difference_cents": 0,
+                      "transaction_ids": [
+                        "TX-04"
+                      ]
+                    }
+                  ],
+                  "missing": [
+                    {
+                      "invoice_id": "INV-1003",
+                      "expected_cents": 6000,
+                      "paid_cents": 0,
+                      "difference_cents": -6000,
+                      "transaction_ids": []
+                    }
+                  ],
+                  "mismatches": [
+                    {
+                      "invoice_id": "INV-1002",
+                      "expected_cents": 9500,
+                      "paid_cents": 9000,
+                      "difference_cents": -500,
+                      "transaction_ids": [
+                        "TX-03"
+                      ]
+                    }
+                  ],
+                  "duplicate_invoices": [],
+                  "duplicate_transactions": [
+                    "TX-03"
+                  ],
+                  "orphan_transactions": [
+                    {
+                      "id": "TX-05",
+                      "invoice_id": "INV-9999",
+                      "amount_cents": 1500
+                    }
+                  ],
+                  "totals": {
+                    "invoiced_cents": 31500,
+                    "paid_cents": 25000,
+                    "difference_cents": -6500,
+                    "orphan_cents": 1500
+                  }
+                }
+              }
+            },
+            "nonce": "9cf15044205c4436bc9e76a70355fb89",
+            "timestamp": 1798404410,
+            "signature": "6bacafba151344e360efe833d904ac82217406457aab8f97d56ad377265e03137993bfada9914a664ebc97f6f42f597a76e14a50a442592d2cac66865b982104"
+          },
+          "reasons": [
+            "All evidence and totals independently recomputed"
+          ]
+        }
+      },
+      {
+        "id": "af8197017cdc490ca192b7d3374f603c",
+        "timestamp": "2026-12-27T20:46:50.432+00:00",
+        "type": "trust.updated",
+        "message": "Verified collaboration",
+        "agent_id": "coordinator",
+        "task_id": "cbdf6734cce8422baea8031687f2fd96",
+        "data": {
+          "id": "cbdf6734cce8422baea8031687f2fd96:work:coordinator",
+          "agent_id": "coordinator",
+          "before": 50,
+          "after": 55,
+          "delta": 5,
+          "reason": "Verified collaboration",
+          "task_id": "cbdf6734cce8422baea8031687f2fd96",
+          "timestamp": "2026-12-27T20:46:50.432+00:00"
+        }
+      },
+      {
+        "id": "01356d0a827d495bba503916468b7e9d",
+        "timestamp": "2026-12-27T20:46:50.432+00:00",
+        "type": "trust.updated",
+        "message": "Verified collaboration",
+        "agent_id": "analyst",
+        "task_id": "cbdf6734cce8422baea8031687f2fd96",
+        "data": {
+          "id": "cbdf6734cce8422baea8031687f2fd96:work:analyst",
+          "agent_id": "analyst",
+          "before": 50,
+          "after": 55,
+          "delta": 5,
+          "reason": "Verified collaboration",
+          "task_id": "cbdf6734cce8422baea8031687f2fd96",
+          "timestamp": "2026-12-27T20:46:50.432+00:00"
+        }
+      },
+      {
+        "id": "41cca87901754677ba3fe66c65a73402",
+        "timestamp": "2026-12-27T20:46:50.432+00:00",
+        "type": "trust.updated",
+        "message": "Verified collaboration",
+        "agent_id": "verifier",
+        "task_id": "cbdf6734cce8422baea8031687f2fd96",
+        "data": {
+          "id": "cbdf6734cce8422baea8031687f2fd96:work:verifier",
+          "agent_id": "verifier",
+          "before": 50,
+          "after": 55,
+          "delta": 5,
+          "reason": "Verified collaboration",
+          "task_id": "cbdf6734cce8422baea8031687f2fd96",
+          "timestamp": "2026-12-27T20:46:50.432+00:00"
+        }
+      },
+      {
+        "id": "1a7f1900a8774b78bb60a92c77d591f2",
+        "timestamp": "2026-12-27T20:46:50.432+00:00",
+        "type": "task.completed",
+        "message": "Collaboration receipt settled",
+        "agent_id": "coordinator",
+        "task_id": "cbdf6734cce8422baea8031687f2fd96",
+        "data": {
+          "receipt_id": "cbdf6734cce8422baea8031687f2fd96"
+        }
+      }
+    ]
+  },
+  "receipt": {
+    "id": "cbdf6734cce8422baea8031687f2fd96",
+    "task_id": "cbdf6734cce8422baea8031687f2fd96",
+    "team": {
+      "coordinator": "coordinator",
+      "analyst": "analyst",
+      "verifier": "verifier"
+    },
+    "participants": [
+      "coordinator",
+      "analyst",
+      "verifier"
+    ],
+    "input_hash": "83bae30884d09a7fd5098bf24930ccf5eb4b882fca00d4e3634322742b10a371",
+    "output_hash": "d78366d114f1005f88afde7b2ae487e10ea53e93a25de466f1d8ebe1e872d487",
+    "verification": {
+      "valid": true,
+      "reasons": [
+        "All evidence and totals independently recomputed"
+      ],
+      "expected": {
+        "matched": [
+          {
+            "invoice_id": "INV-1001",
+            "expected_cents": 12000,
+            "paid_cents": 12000,
+            "difference_cents": 0,
+            "transaction_ids": [
+              "TX-01",
+              "TX-02"
+            ]
+          },
+          {
+            "invoice_id": "INV-1004",
+            "expected_cents": 4000,
+            "paid_cents": 4000,
+            "difference_cents": 0,
+            "transaction_ids": [
+              "TX-04"
+            ]
+          }
+        ],
+        "missing": [
+          {
+            "invoice_id": "INV-1003",
+            "expected_cents": 6000,
+            "paid_cents": 0,
+            "difference_cents": -6000,
+            "transaction_ids": []
+          }
+        ],
+        "mismatches": [
+          {
+            "invoice_id": "INV-1002",
+            "expected_cents": 9500,
+            "paid_cents": 9000,
+            "difference_cents": -500,
+            "transaction_ids": [
+              "TX-03"
+            ]
+          }
+        ],
+        "duplicate_invoices": [],
+        "duplicate_transactions": [
+          "TX-03"
+        ],
+        "orphan_transactions": [
+          {
+            "id": "TX-05",
+            "invoice_id": "INV-9999",
+            "amount_cents": 1500
+          }
+        ],
+        "totals": {
+          "invoiced_cents": 31500,
+          "paid_cents": 25000,
+          "difference_cents": -6500,
+          "orphan_cents": 1500
+        }
+      }
+    },
+    "status": "completed",
+    "signatures": [
+      {
+        "agent_id": "coordinator",
+        "action": "assign",
+        "payload": {
+          "task_id": "cbdf6734cce8422baea8031687f2fd96",
+          "team": {
+            "coordinator": "coordinator",
+            "analyst": "analyst",
+            "verifier": "verifier"
+          },
+          "input_hash": "83bae30884d09a7fd5098bf24930ccf5eb4b882fca00d4e3634322742b10a371"
+        },
+        "nonce": "c21d98b3c0894482909e4104f4846102",
+        "timestamp": 1798404410,
+        "signature": "88eecb7346f8de5c5cf189ba7999a6244612247ef16366ad4d4c95382e4e941c0b077c8688e7d26ab377bd968033ffedb3b92d4ab5f366a869e37a4b58d9cf0e"
+      },
+      {
+        "agent_id": "analyst",
+        "action": "result",
+        "payload": {
+          "task_id": "cbdf6734cce8422baea8031687f2fd96",
+          "team": {
+            "coordinator": "coordinator",
+            "analyst": "analyst",
+            "verifier": "verifier"
+          },
+          "input_hash": "83bae30884d09a7fd5098bf24930ccf5eb4b882fca00d4e3634322742b10a371",
+          "output_hash": "d78366d114f1005f88afde7b2ae487e10ea53e93a25de466f1d8ebe1e872d487",
+          "result": {
+            "matched": [
+              {
+                "invoice_id": "INV-1001",
+                "expected_cents": 12000,
+                "paid_cents": 12000,
+                "difference_cents": 0,
+                "transaction_ids": [
+                  "TX-01",
+                  "TX-02"
+                ]
+              },
+              {
+                "invoice_id": "INV-1004",
+                "expected_cents": 4000,
+                "paid_cents": 4000,
+                "difference_cents": 0,
+                "transaction_ids": [
+                  "TX-04"
+                ]
+              }
+            ],
+            "missing": [
+              {
+                "invoice_id": "INV-1003",
+                "expected_cents": 6000,
+                "paid_cents": 0,
+                "difference_cents": -6000,
+                "transaction_ids": []
+              }
+            ],
+            "mismatches": [
+              {
+                "invoice_id": "INV-1002",
+                "expected_cents": 9500,
+                "paid_cents": 9000,
+                "difference_cents": -500,
+                "transaction_ids": [
+                  "TX-03"
+                ]
+              }
+            ],
+            "duplicate_invoices": [],
+            "duplicate_transactions": [
+              "TX-03"
+            ],
+            "orphan_transactions": [
+              {
+                "id": "TX-05",
+                "invoice_id": "INV-9999",
+                "amount_cents": 1500
+              }
+            ],
+            "totals": {
+              "invoiced_cents": 31500,
+              "paid_cents": 25000,
+              "difference_cents": -6500,
+              "orphan_cents": 1500
+            }
+          }
+        },
+        "nonce": "efe5fb01e91e4b70a67b8dfaf592fd50",
+        "timestamp": 1798404410,
+        "signature": "ba0b7902cc7bbb81ef7ccae91295c1212395745ed41dc59050fd01a43907021282441dd924e167ac6db924363e2ec145fd7b8122e8e249a03456c16b0a61ac03"
+      },
+      {
+        "agent_id": "verifier",
+        "action": "verification",
+        "payload": {
+          "task_id": "cbdf6734cce8422baea8031687f2fd96",
+          "team": {
+            "coordinator": "coordinator",
+            "analyst": "analyst",
+            "verifier": "verifier"
+          },
+          "input_hash": "83bae30884d09a7fd5098bf24930ccf5eb4b882fca00d4e3634322742b10a371",
+          "output_hash": "d78366d114f1005f88afde7b2ae487e10ea53e93a25de466f1d8ebe1e872d487",
+          "verification": {
+            "valid": true,
+            "reasons": [
+              "All evidence and totals independently recomputed"
+            ],
+            "expected": {
+              "matched": [
+                {
+                  "invoice_id": "INV-1001",
+                  "expected_cents": 12000,
+                  "paid_cents": 12000,
+                  "difference_cents": 0,
+                  "transaction_ids": [
+                    "TX-01",
+                    "TX-02"
+                  ]
+                },
+                {
+                  "invoice_id": "INV-1004",
+                  "expected_cents": 4000,
+                  "paid_cents": 4000,
+                  "difference_cents": 0,
+                  "transaction_ids": [
+                    "TX-04"
+                  ]
+                }
+              ],
+              "missing": [
+                {
+                  "invoice_id": "INV-1003",
+                  "expected_cents": 6000,
+                  "paid_cents": 0,
+                  "difference_cents": -6000,
+                  "transaction_ids": []
+                }
+              ],
+              "mismatches": [
+                {
+                  "invoice_id": "INV-1002",
+                  "expected_cents": 9500,
+                  "paid_cents": 9000,
+                  "difference_cents": -500,
+                  "transaction_ids": [
+                    "TX-03"
+                  ]
+                }
+              ],
+              "duplicate_invoices": [],
+              "duplicate_transactions": [
+                "TX-03"
+              ],
+              "orphan_transactions": [
+                {
+                  "id": "TX-05",
+                  "invoice_id": "INV-9999",
+                  "amount_cents": 1500
+                }
+              ],
+              "totals": {
+                "invoiced_cents": 31500,
+                "paid_cents": 25000,
+                "difference_cents": -6500,
+                "orphan_cents": 1500
+              }
+            }
+          }
+        },
+        "nonce": "9cf15044205c4436bc9e76a70355fb89",
+        "timestamp": 1798404410,
+        "signature": "6bacafba151344e360efe833d904ac82217406457aab8f97d56ad377265e03137993bfada9914a664ebc97f6f42f597a76e14a50a442592d2cac66865b982104"
+      }
+    ],
+    "reputation_events": [
+      {
+        "id": "cbdf6734cce8422baea8031687f2fd96:work:coordinator",
+        "agent_id": "coordinator",
+        "before": 50,
+        "after": 55,
+        "delta": 5,
+        "reason": "Verified collaboration",
+        "task_id": "cbdf6734cce8422baea8031687f2fd96",
+        "timestamp": "2026-12-27T20:46:50.432+00:00"
+      },
+      {
+        "id": "cbdf6734cce8422baea8031687f2fd96:work:analyst",
+        "agent_id": "analyst",
+        "before": 50,
+        "after": 55,
+        "delta": 5,
+        "reason": "Verified collaboration",
+        "task_id": "cbdf6734cce8422baea8031687f2fd96",
+        "timestamp": "2026-12-27T20:46:50.432+00:00"
+      },
+      {
+        "id": "cbdf6734cce8422baea8031687f2fd96:work:verifier",
+        "agent_id": "verifier",
+        "before": 50,
+        "after": 55,
+        "delta": 5,
+        "reason": "Verified collaboration",
+        "task_id": "cbdf6734cce8422baea8031687f2fd96",
+        "timestamp": "2026-12-27T20:46:50.432+00:00"
+      }
+    ],
+    "timestamp": "2026-12-27T20:46:50.432+00:00",
+    "receipt_hash": "5e1ae8849d21b860c71cf22725e9014ea769c7fd7b4e0a6542c51883f47abdac"
+  },
+  "reputation_events": [
+    {
+      "id": "cbdf6734cce8422baea8031687f2fd96:work:verifier",
+      "agent_id": "verifier",
+      "before": 50,
+      "after": 55,
+      "delta": 5,
+      "reason": "Verified collaboration",
+      "task_id": "cbdf6734cce8422baea8031687f2fd96",
+      "timestamp": "2026-12-27T20:46:50.432+00:00"
+    },
+    {
+      "id": "cbdf6734cce8422baea8031687f2fd96:work:analyst",
+      "agent_id": "analyst",
+      "before": 50,
+      "after": 55,
+      "delta": 5,
+      "reason": "Verified collaboration",
+      "task_id": "cbdf6734cce8422baea8031687f2fd96",
+      "timestamp": "2026-12-27T20:46:50.432+00:00"
+    },
+    {
+      "id": "cbdf6734cce8422baea8031687f2fd96:work:coordinator",
+      "agent_id": "coordinator",
+      "before": 50,
+      "after": 55,
+      "delta": 5,
+      "reason": "Verified collaboration",
+      "task_id": "cbdf6734cce8422baea8031687f2fd96",
+      "timestamp": "2026-12-27T20:46:50.432+00:00"
+    }
+  ]
+}
