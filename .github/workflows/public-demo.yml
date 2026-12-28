@@ -1,0 +1,28 @@
+name: Public demo deployment checks
+on:
+  push:
+    branches: [deploy/public-demo]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  isolation-and-container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install -r requirements-dev.txt
+      - run: cd frontend && npm ci && npm run build
+      - run: python -m ruff check deploy
+      - run: DEMO_ORIGIN=https://demo.example python -m pytest -q deploy/public_demo_checks.py
+      - run: docker build -f deploy/Dockerfile -t agentmesh-public-demo:test .
+      - run: |
+          docker run -d --name mesh-demo -p 127.0.0.1:10000:10000 -e DEMO_ORIGIN=https://demo.example agentmesh-public-demo:test
+          trap 'docker logs mesh-demo; docker rm -f mesh-demo' EXIT
+          curl --retry 15 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:10000/health
+          curl -fsS http://127.0.0.1:10000/ >/dev/null

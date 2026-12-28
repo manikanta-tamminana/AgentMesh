@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: agentmesh-demo
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: deploy/public-demo
+    dockerfilePath: ./deploy/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeployTrigger: off
