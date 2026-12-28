@@ -24,5 +24,5 @@ jobs:
       - run: |
           docker run -d --name mesh-demo -p 127.0.0.1:10000:10000 -e DEMO_ORIGIN=https://demo.example agentmesh-public-demo:test
           trap 'docker logs mesh-demo; docker rm -f mesh-demo' EXIT
-          curl --retry 15 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:10000/health
+          curl --retry 30 --retry-all-errors --retry-delay 1 --max-time 5 -fsS http://127.0.0.1:10000/health
           curl -fsS http://127.0.0.1:10000/ >/dev/null
